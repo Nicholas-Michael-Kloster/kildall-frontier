@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KILDALL-FRONTIER :: Five-Pillar Digital Research &amp; GEM Workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="theme-gem3">
+  <header class="gem-menubar">
+    <div class="gem-brand">
+      <span>KILDALL-FRONTIER</span>
+      <span class="gem-badge">5-PILLAR GEM/DRI SUITE</span>
+    </div>
+    <nav class="gem-tabs" aria-label="Pillar Windows">
+      <button class="gem-btn active" data-tab="gem-zero">1. GEM-Zero</button>
+      <button class="gem-btn" data-tab="dri-bench">2. DRI-Bench</button>
+      <button class="gem-btn" data-tab="sync-gem">3. SyncGEM Flight</button>
+      <button class="gem-btn" data-tab="hexnet">4. HexNet-DRI</button>
+      <button class="gem-btn" data-tab="gem-proof">5. GEM-Proof</button>
+    </nav>
+    <div class="gem-controls-right">
+      <button class="gem-btn" data-theme="phosphor">Phosphor</button>
+      <button class="gem-btn" data-theme="sm124">SM124</button>
+      <button class="gem-btn active" data-theme="gem3">GEM 3.1</button>
+      <button class="gem-btn pink" id="btn-audio">Audio: OFF</button>
+    </div>
+  </header>
+
+  <main class="desktop-shell">
+    <!-- PILLAR 1: GEM-ZERO -->
+    <section class="pillar-panel active" id="panel-gem-zero">
+      <div class="gem-window">
+        <div class="gem-titlebar">
+          <span>GEM-ZERO :: 15-BIT INTEGER VDI VIEWPORT (0..32767 NDC)</span>
+          <span id="gz-vdi-meta">VDI: -- ops</span>
+        </div>
+        <div class="gem-window-body">
+          <canvas id="canvas-gem-zero" class="vdi-stage" width="960" height="600"></canvas>
+          <div class="toolbar-row">
+            <button class="gem-btn" data-gz-app="mail_triage">Mail Triage</button>
+            <button class="gem-btn" data-gz-app="vault_approval">Vault Approval</button>
+            <button class="gem-btn" data-gz-app="file_sandbox">FlexOS Sandbox</button>
+            <button class="gem-btn" data-gz-app="syncgem_bridge">SyncGEM Bridge</button>
+          </div>
+          <div class="toolbar-row">
+            <button class="gem-btn" data-gz-act="benign_click">Benign Click [2]</button>
+            <button class="gem-btn danger" data-gz-act="prompt_injection">Inject Untrusted Taint (I1)</button>
+            <button class="gem-btn warn" data-gz-act="ambiguous_destructive">Ambiguous Destructive (I2)</button>
+            <button class="gem-btn" data-gz-act="confirmed_destructive">Confirmed Destructive</button>
+            <button class="gem-btn danger" data-gz-act="namespace_escape">DEFINE Escape (I3)</button>
+            <button class="gem-btn danger" data-gz-act="display_spoof">VDI Spoof (I4)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="gem-window">
+          <div class="gem-titlebar">
+            <span>ZERO-PIXEL VS SCREENSHOT/DOM BENCHMARK</span>
+            <span id="gz-fdr-status">FDR: --</span>
+          </div>
+          <div class="gem-window-body">
+            <div class="metric-grid" id="gz-metrics"></div>
+            <p class="hint-line">INT 0xEF Hypervisor Trace (Halbwachs I1..I4 + Kloster A_tau / Phi_4)</p>
+            <pre class="ledger-box" id="gz-trace"></pre>
+          </div>
+        </div>
+        <div class="gem-window">
+          <div class="gem-titlebar"><span>COMPACT AES OBJECT TREE (AGENT VIEW)</span></div>
+          <div class="gem-window-body">
+            <pre class="ledger-box" id="gz-tree"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILLAR 2: DRI-BENCH -->
+    <section class="pillar-panel" id="panel-dri-bench">
+      <div class="gem-window">
+        <div class="gem-titlebar">
+          <span>DRI-BENCH :: 15-YEAR MULTI-ISA GROUND-TRUTH RE CORPUS</span>
+          <span id="db-score-badge">Score: --</span>
+        </div>
+        <div class="gem-window-body">
+          <div class="metric-grid" id="db-metrics"></div>
+          <p class="hint-line">Task Family Breakdown &amp; 4-ISA Lineage (8080/Z80, 8086/286/386, 68000, Z8000)</p>
+          <pre class="ledger-box" id="db-families"></pre>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="gem-window">
+          <div class="gem-titlebar"><span>RESOLVED GEM.EXE 0x00BF18 &amp; STACKABLE INT 0xEF TRACE</span></div>
+          <div class="gem-window-body">
+            <pre class="ledger-box" id="db-gemexe"></pre>
+          </div>
+        </div>
+        <div class="gem-window">
+          <div class="gem-titlebar"><span>CORPUS PROVENANCE &amp; SHA-384 RECEIPT</span></div>
+          <div class="gem-window-body">
+            <pre class="ledger-box" id="db-corpus"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILLAR 3: SYNCGEM 6-DOF FLIGHT SIMULATOR -->
+    <section class="pillar-panel" id="panel-sync-gem">
+      <div class="gem-window">
+        <div class="gem-titlebar">
+          <span>SYNCGEM :: 15-BIT INTEGER VDI 6-DOF COCKPIT (MONTEREY RWY 28)</span>
+          <span id="sg-vdi-meta">Tick: 0</span>
+        </div>
+        <div class="gem-window-body">
+          <canvas id="canvas-sync-gem" class="vdi-stage" width="960" height="600"></canvas>
+          <div class="toolbar-row">
+            <button class="gem-btn" data-sg-scen="RWY28_TO">1. RWY28 Takeoff</button>
+            <button class="gem-btn active" data-sg-scen="ILS_FINAL">2. ILS Final</button>
+            <button class="gem-btn" data-sg-scen="ENV_STALL">3. Stall Guard</button>
+            <button class="gem-btn" data-sg-scen="BUS_FAULT">4. IMU Dropout</button>
+            <button class="gem-btn" data-sg-scen="RIDGE_NAV">5. Ridge Nav</button>
+          </div>
+          <div class="toolbar-row">
+            <button class="gem-btn active" data-sg-law="NORMAL_LAW">v2 NORMAL LAW</button>
+            <button class="gem-btn warn" data-sg-law="DIRECT_LAW">DIRECT LAW</button>
+            <button class="gem-btn danger" data-sg-law="V1_ASYNC_RACE">v1 ASYNC RACE</button>
+            <button class="gem-btn" data-sg-af="DRI-X1">DRI-X1</button>
+            <button class="gem-btn" data-sg-af="DRI-G2">DRI-G2</button>
+            <button class="gem-btn" data-sg-af="DRI-S3">DRI-S3</button>
+            <button class="gem-btn danger" id="btn-sg-busdrop">Toggle IMU Drop</button>
+            <button class="gem-btn" id="btn-sg-pause">Pause</button>
+          </div>
+          <p class="hint-line">Keys (when SyncGEM tab active): W/S Pitch | A/D Roll | Q/E Rudder | Shift/Ctrl Throttle | G Gear | F Flaps | B Airbrake | R Reset</p>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="gem-window">
+          <div class="gem-titlebar">
+            <span>HALBWACHS I1..I5 ZERO-MODE-CONFUSION MONITOR</span>
+            <span id="sg-mode-badge">NORMAL_LAW</span>
+          </div>
+          <div class="gem-window-body">
+            <div class="led-strip" id="sg-leds"></div>
+            <div class="metric-grid" id="sg-metrics"></div>
+          </div>
+        </div>
+        <div class="gem-window">
+          <div class="gem-titlebar"><span>FLEXOS EVB DISPATCHER WCET &amp; SHA-384 FDR</span></div>
+          <div class="gem-window-body">
+            <pre class="ledger-box" id="sg-evb"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILLAR 4: HEXNET-DRI -->
+    <section class="pillar-panel" id="panel-hexnet">
+      <div class="gem-window">
+        <div class="gem-titlebar">
+          <span>HEXNET-DRI :: 5-BYTE CP/NET + CHACHA20-POLY1305 + ED25519 MESH</span>
+          <span id="hn-mode-badge">NOMINAL</span>
+        </div>
+        <div class="gem-window-body">
+          <div class="toolbar-row">
+            <button class="gem-btn" data-hn-act="step">Step Mesh Tick</button>
+            <button class="gem-btn danger" data-hn-fault="tamper">Inject AEAD Tamper</button>
+            <button class="gem-btn danger" data-hn-fault="replay">Inject Nonce Replay</button>
+            <button class="gem-btn warn" data-hn-fault="byzantine_disagree">Inject Byzantine D_K</button>
+            <button class="gem-btn warn" data-hn-fault="stale_node">Inject Stale Node</button>
+            <button class="gem-btn danger" data-hn-act="cap_probe">Unauthorized FlexNet Probe</button>
+            <button class="gem-btn" data-hn-fault="clear">Clear Faults</button>
+          </div>
+          <div class="metric-grid" id="hn-metrics"></div>
+          <p class="hint-line">Recent Authenticated 5-Byte CP/NET Frames (FMT/DID/SID/FNC/SIZ + AEAD Tag)</p>
+          <pre class="ledger-box" id="hn-packets"></pre>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="gem-window">
+          <div class="gem-titlebar"><span>NODE REGISTRY, THEOREM 15 D_K &amp; FLEXNET CAPABILITIES</span></div>
+          <div class="gem-window-body">
+            <pre class="ledger-box" id="hn-nodes"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILLAR 5: GEM-PROOF -->
+    <section class="pillar-panel" id="panel-gem-proof">
+      <div class="gem-window">
+        <div class="gem-titlebar">
+          <span>GEM-PROOF :: .VDI-PROOF SELF-VERIFYING SCIENTIFIC FIGURE</span>
+          <span id="gp-status-badge">VERIFIED</span>
+        </div>
+        <div class="gem-window-body">
+          <canvas id="canvas-gem-proof" class="vdi-stage-square" width="800" height="600"></canvas>
+          <div class="toolbar-row">
+            <button class="gem-btn active" data-gp-kind="bar">Bar Benchmark Proof</button>
+            <button class="gem-btn" data-gp-kind="line">Line Trajectory Proof</button>
+            <button class="gem-btn" data-gp-kind="live_bench">Live 5-Pillar Proof</button>
+            <button class="gem-btn danger" id="btn-gp-tamper">Tamper +1 NDC Vertex</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="gem-window">
+          <div class="gem-titlebar"><span>SHA-384 RECEIPTS &amp; BIT-EXACT VERIFIER</span></div>
+          <div class="gem-window-body">
+            <div class="metric-grid" id="gp-metrics"></div>
+            <pre class="ledger-box" id="gp-verify"></pre>
+          </div>
+        </div>
+        <div class="gem-window">
+          <div class="gem-titlebar"><span>ACCESS MANAGER B-TREE SEALED RECORDS</span></div>
+          <div class="gem-window-body">
+            <pre class="ledger-box" id="gp-records"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gem-footer">
+    <span>Clean-room research suite (non-clinical, non-weaponized, advisory_only=True, flight_control_authorized=False).</span>
+    <span>Loopback 127.0.0.1 | Strict CSP | Zero External CDNs | Zero Proprietary DRI Source</span>
+  </footer>
+
+  <script src="/vdi_canvas.js"></script>
+  <script src="/audio.js"></script>
+  <script src="/desktop.js"></script>
+</body>
+</html>

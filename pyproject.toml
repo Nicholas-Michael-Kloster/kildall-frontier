@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kildall-frontier"
+version = "0.1.0"
+description = "Clean-room five-pillar frontier systems suite grounded in Digital Research and GEM architectures (GEM-Zero, DRI-Bench, SyncGEM, HexNet-DRI, GEM-Proof)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "cryptography>=41.0.0",
+]
+
+[project.scripts]
+kildall = "kildall_suite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
